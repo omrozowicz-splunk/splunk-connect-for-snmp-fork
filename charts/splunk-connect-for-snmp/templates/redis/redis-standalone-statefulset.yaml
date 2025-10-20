@@ -19,6 +19,7 @@ spec:
       labels:
         app: {{ .Release.Name }}-redis
       annotations:
+        checksum/secret: {{ include (print $.Template.BasePath "/redis/redis-secret.yaml") . | sha256sum }}
         checksum/config: {{ include (print $.Template.BasePath "/redis/redis-config.yaml") . | sha256sum }}
     spec:
       {{- with .Values.redis.podSecurityContext }}
